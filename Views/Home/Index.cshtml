@@ -1,0 +1,39 @@
+@model List<Student>
+@*
+
+*@
+
+@{
+    ViewData["Title"] = "Lab 26 — Mostafa Salah";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Student Portal — Lab 26</h1>
+    <p class="lead">
+        Prepared by Mostafa Salah for the routing and constraint lab.
+    </p>
+    <p>
+        The table below shows the student records reached through the MVC routes.
+        Open <a href="/students">/students</a> to explore the full list.
+    </p>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Full Name</th>
+            <th>Year</th>
+            <th>GPA</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@student.FullName</td>
+                <td>@student.YearOfStudy</td>
+                <td>@student.Gpa.ToString("F2")</td>
+            </tr>
+        }
+    </tbody>
+</table>

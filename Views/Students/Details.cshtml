@@ -1,0 +1,16 @@
+@model Student
+@{
+    ViewData["Title"] = "Student Details — Lab 26";
+}
+
+<h1 class="display-5">@Model.FullName</h1>
+<p class="lead">Prepared by Mostafa Salah. This page is reached through the route pattern <code>students/{id:int}</code>.</p>
+
+<table class="table">
+    <tr><th>Id</th><td>@Model.Id</td></tr>
+    <tr><th>Full Name</th><td>@Model.FullName</td></tr>
+    <tr><th>Year of Study</th><td>@Model.YearOfStudy</td></tr>
+    <tr><th>GPA</th><td>@Model.Gpa.ToString("F2")</td></tr>
+</table>
+
+<a href="/students">Back to all students</a>

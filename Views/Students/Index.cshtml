@@ -1,0 +1,29 @@
+@model List<Student>
+@{
+    ViewData["Title"] = "Students — Lab 26";
+}
+
+<h1 class="display-5">All Students — Lab 26</h1>
+<p class="lead">Prepared by Mostafa Salah. This page is reached through the route pattern <code>students</code>.</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Full Name</th>
+            <th>Year</th>
+            <th>GPA</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@student.Id</td>
+                <td><a href="/students/@student.Id">@student.FullName</a></td>
+                <td>@student.YearOfStudy</td>
+                <td>@student.Gpa.ToString("F2")</td>
+            </tr>
+        }
+    </tbody>
+</table>
